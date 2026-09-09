@@ -1,3 +1,17 @@
+# skysbx-core · zayvian-lee 二次开发版
+
+基于 [kosje/skysbx-core](https://github.com/kosje/skysbx-core)，继续保留原 GPL-3.0 许可证和上游说明。
+
+新增 Hysteria2/TUIC 用户热更新、稳定的会话用户身份和撤销通知；Hysteria2 可用 `skysbx_hop_ports` 配置 Linux UDP 跳跃范围。
+
+本地维护的 sing-quic 补丁与来源见 [SKYSBX-PATCHES.md](third_party/sing-quic/SKYSBX-PATCHES.md)。必须保留根 go.mod 和节点 go.mod 中对应的 replace 指令。
+
+配套 [zayvian-lee/skysbx-node](https://github.com/zayvian-lee/skysbx-node)。此版本不隶属于 SagerNet；问题请提交到本 fork。
+
+下面保留 kosje fork 的原始说明，其修改数量描述的是二次开发之前的基线。
+
+---
+
 # skysbx-core
 
 A fork of [sing-box](https://github.com/SagerNet/sing-box) **v1.14.0**, carrying

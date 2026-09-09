@@ -2,6 +2,7 @@ package hysteria2
 
 import (
 	"context"
+	"github.com/sagernet/sing-box/common/porthop"
 	"net"
 	"net/http"
 	"net/http/httputil"
@@ -35,13 +36,13 @@ func RegisterInbound(registry *inbound.Registry) {
 }
 
 type Inbound struct {
+	hopping *porthop.Rules
 	inbound.Adapter
-	router       adapter.Router
-	logger       log.ContextLogger
-	listener     *listener.Listener
-	tlsConfig    tls.ServerConfig
-	service      *hysteria2.Service[int]
-	userNameList []string
+	router    adapter.Router
+	logger    log.ContextLogger
+	listener  *listener.Listener
+	tlsConfig tls.ServerConfig
+	service   *hysteria2.Service[string]
 }
 
 func NewInbound(ctx context.Context, router adapter.Router, logger log.ContextLogger, tag string, options option.Hysteria2InboundOptions) (adapter.Inbound, error) {
@@ -176,7 +177,7 @@ func NewInbound(ctx context.Context, router adapter.Router, logger log.ContextLo
 			}
 		}
 	}
-	hysteriaService, err := hysteria2.NewService[int](hysteria2.ServiceOptions{
+	hysteriaService, err := hysteria2.NewService[string](hysteria2.ServiceOptions{
 		Context:            ctx,
 		Logger:             logger,
 		BrutalDebug:        options.BrutalDebug,
@@ -206,17 +207,15 @@ func NewInbound(ctx context.Context, router adapter.Router, logger log.ContextLo
 	if err != nil {
 		return nil, err
 	}
-	userList := make([]int, 0, len(options.Users))
-	userNameList := make([]string, 0, len(options.Users))
-	userPasswordList := make([]string, 0, len(options.Users))
-	for index, user := range options.Users {
-		userList = append(userList, index)
-		userNameList = append(userNameList, user.Name)
-		userPasswordList = append(userPasswordList, user.Password)
-	}
-	hysteriaService.UpdateUsers(userList, userPasswordList)
 	inbound.service = hysteriaService
-	inbound.userNameList = userNameList
+	if err := inbound.UpdateUsers(options.Users); err != nil {
+		return nil, err
+	}
+	hopping, err := porthop.New(tag, options.ListenPort, options.SkysbxHopPorts)
+	if err != nil {
+		return nil, err
+	}
+	inbound.hopping = hopping
 	return inbound, nil
 }
 
@@ -232,8 +231,8 @@ func (h *Inbound) NewConnectionEx(ctx context.Context, conn net.Conn, source M.S
 	metadata.Source = source
 	metadata.Destination = destination
 	h.logger.InfoContext(ctx, "inbound connection from ", metadata.Source)
-	userID, _ := auth.UserFromContext[int](ctx)
-	if userName := h.userNameList[userID]; userName != "" {
+	userName, _ := auth.UserFromContext[string](ctx)
+	if userName != "" {
 		metadata.User = userName
 		h.logger.InfoContext(ctx, "[", userName, "] inbound connection to ", metadata.Destination)
 	} else {
@@ -254,8 +253,8 @@ func (h *Inbound) NewPacketConnectionEx(ctx context.Context, conn N.PacketConn, 
 	metadata.Source = source
 	metadata.Destination = destination
 	h.logger.InfoContext(ctx, "inbound packet connection from ", metadata.Source)
-	userID, _ := auth.UserFromContext[int](ctx)
-	if userName := h.userNameList[userID]; userName != "" {
+	userName, _ := auth.UserFromContext[string](ctx)
+	if userName != "" {
 		metadata.User = userName
 		h.logger.InfoContext(ctx, "[", userName, "] inbound packet connection to ", metadata.Destination)
 	} else {
@@ -278,7 +277,10 @@ func (h *Inbound) Start(stage adapter.StartStage) error {
 	if err != nil {
 		return err
 	}
-	return h.service.Start(packetConn)
+	if err := h.service.Start(packetConn); err != nil {
+		return err
+	}
+	return h.hopping.Start()
 }
 
 func (h *Inbound) InterfaceUpdated(ctx context.Context) {
@@ -287,6 +289,7 @@ func (h *Inbound) InterfaceUpdated(ctx context.Context) {
 
 func (h *Inbound) Close() error {
 	return common.Close(
+		h.hopping,
 		h.listener,
 		h.tlsConfig,
 		common.PtrOrNil(h.service),

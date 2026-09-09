@@ -13,6 +13,7 @@ import (
 )
 
 type Hysteria2InboundOptions struct {
+	SkysbxHopPorts string `json:"skysbx_hop_ports,omitempty"`
 	ListenOptions
 	UpMbps                int             `json:"up_mbps,omitempty"`
 	DownMbps              int             `json:"down_mbps,omitempty"`

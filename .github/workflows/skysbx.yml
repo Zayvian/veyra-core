@@ -1,0 +1,24 @@
+name: Skysbx extensions
+on:
+  push:
+    branches: [main, 'codex/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.5'
+      - working-directory: third_party/sing-quic
+        run: go test -race ./authstore
+      - run: go test -tags with_quic ./common/porthop ./protocol/hysteria2 ./protocol/tuic
+      - run: sudo apt-get update -qq && sudo apt-get install -y nftables
+      - run: go test -c ./common/porthop -o /tmp/skysbx-porthop.test
+      - name: Check rule lifecycle in an isolated network namespace
+        run: sudo unshare --net env SKYSBX_TEST_NFT=1 /tmp/skysbx-porthop.test -test.v
