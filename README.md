@@ -1,6 +1,6 @@
 # skysbx-core
 
-由 **zayvian-lee** 维护的 skysbx 配套协议内核，供 [skysbx-node](https://github.com/zayvian-lee/skysbx-node) 编译使用。
+由 **kosje** 开发，我二次开发的 skysbx 配套协议内核，供 [skysbx-node](https://github.com/zayvian-lee/skysbx-node) 编译使用。
 
 [![Core CI](https://github.com/zayvian-lee/skysbx-core/actions/workflows/skysbx.yml/badge.svg)](https://github.com/zayvian-lee/skysbx-core/actions/workflows/skysbx.yml)
 
