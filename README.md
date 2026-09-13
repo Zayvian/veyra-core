@@ -1,10 +1,10 @@
-# skysbx-core
+# Veyra Core
 
-由 **kosje** 开发，我二次开发的 skysbx 配套协议内核，供 [skysbx-node](https://github.com/zayvian-lee/skysbx-node) 编译使用。
+由 **zayvian-lee** 维护的 Veyra 配套协议内核，供 [Veyra Node](https://github.com/zayvian-lee/veyra-node) 编译使用。
 
-[![Core CI](https://github.com/zayvian-lee/skysbx-core/actions/workflows/skysbx.yml/badge.svg)](https://github.com/zayvian-lee/skysbx-core/actions/workflows/skysbx.yml)
+[![Core CI](https://github.com/zayvian-lee/veyra-core/actions/workflows/veyra.yml/badge.svg)](https://github.com/zayvian-lee/veyra-core/actions/workflows/veyra.yml)
 
-**普通使用者不需要单独安装、启动或更新本仓库。** 从 [面板 README](https://github.com/zayvian-lee/skysbx-panel) 完成面板安装、节点接入、协议配置和订阅导入即可。节点的安装/更新脚本会自动拉取并编译本内核。
+**普通使用者不需要单独安装、启动或更新本仓库。** 从 [面板 README](https://github.com/zayvian-lee/veyra-panel) 完成面板安装、节点接入、协议配置和订阅导入即可。节点的安装/更新脚本会自动拉取并编译本内核。
 
 ## 本仓库负责什么
 
@@ -19,10 +19,10 @@
 ## 安装与更新关系
 
 ```text
-skysbx-panel：配置、用户、计费、订阅
+Veyra Panel：配置、用户、计费、订阅
        ↓ HTTPS / WebSocket
-skysbx-node：节点程序
-       └── 编译内置 skysbx-core
+Veyra Node：节点程序
+       └── 编译内置 Veyra Core
                 └── 本仓库 third_party/sing-quic
 ```
 
@@ -30,11 +30,11 @@ skysbx-node：节点程序
 
 ```bash
 # root SSH 终端；先备份，节点更新会短暂断连
-curl -fL https://raw.githubusercontent.com/zayvian-lee/skysbx-node/main/install.sh -o /tmp/skysbx-node-install.sh
-sh /tmp/skysbx-node-install.sh --upgrade
+curl -fL https://raw.githubusercontent.com/zayvian-lee/veyra-node/main/install.sh -o /tmp/veyra-node-install.sh
+sh /tmp/veyra-node-install.sh --upgrade
 ```
 
-完整说明：[节点安装与更新](https://github.com/zayvian-lee/skysbx-node)、[旧版迁移](https://github.com/zayvian-lee/skysbx-panel/blob/main/docs/UPGRADE.md)、[备份与恢复](https://github.com/zayvian-lee/skysbx-panel/blob/main/docs/BACKUP.md)。
+完整说明：[节点安装与更新](https://github.com/zayvian-lee/veyra-node)、[旧版迁移](https://github.com/zayvian-lee/veyra-panel/blob/main/docs/UPGRADE.md)、[备份与恢复](https://github.com/zayvian-lee/veyra-panel/blob/main/docs/BACKUP.md)。
 
 ## 开发构建
 
@@ -42,21 +42,21 @@ sh /tmp/skysbx-node-install.sh --upgrade
 
 ```text
 workspace/
-├── skysbx-node/
-└── skysbx-core/
+├── veyra-node/
+└── veyra-core/
     └── third_party/sing-quic/
 ```
 
 ```bash
-git clone https://github.com/zayvian-lee/skysbx-core.git
-git clone https://github.com/zayvian-lee/skysbx-node.git
-cd skysbx-node
+git clone https://github.com/zayvian-lee/veyra-core.git
+git clone https://github.com/zayvian-lee/veyra-node.git
+cd veyra-node
 CGO_ENABLED=0 go build -trimpath \
   -tags 'with_clash_api,with_v2ray_api,with_utls,with_acme,with_quic' \
-  -o skysbx-node ./cmd/node
+  -o veyra-node ./cmd/node
 ```
 
-节点 go.mod 同时替换 core 和 sing-quic；Go 不继承依赖模块的 replace，不能删除节点的第二条替换。现有模块路径用于源码兼容，不代表安装器会从原模块仓库获取这份内核。
+节点 go.mod 同时替换 Veyra Core 和 sing-quic；Go 不继承依赖模块的 replace，不能删除节点的第二条替换。sing-box 的模块路径保留为上游兼容标识，不代表安装器会从原模块仓库获取这份内核。
 
 ## 测试与限制
 
@@ -76,4 +76,4 @@ go test -race ./authstore
 
 ## 项目维护
 
-本版本问题提交到 [本仓库 Issues](https://github.com/zayvian-lee/skysbx-core/issues)，包含配套节点版本和脱敏日志。许可证和来源见 [LICENSE](LICENSE)、[NOTICE.md](NOTICE.md)。
+本版本问题提交到 [本仓库 Issues](https://github.com/zayvian-lee/veyra-core/issues)，包含配套节点版本和脱敏日志。许可证和来源见 [LICENSE](LICENSE)、[NOTICE.md](NOTICE.md)。

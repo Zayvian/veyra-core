@@ -1,4 +1,4 @@
-name: Skysbx extensions
+name: Veyra extensions
 on:
   push:
     branches: [main, 'codex/**']
