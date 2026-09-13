@@ -1,8 +1,8 @@
 # 代码来源、许可证与致谢
 
-本版本由 zayvian-lee 维护，基于 [kosje/skysbx-core](https://github.com/kosje/skysbx-core) 继续开发，其基础为 [SagerNet/sing-box](https://github.com/SagerNet/sing-box)。保留原提交历史、许可证和源码中的版权声明。
+本版本由 Zayvian 维护，基于 [kosje/skysbx-core](https://github.com/kosje/skysbx-core) 继续开发，其基础为 [SagerNet/sing-box](https://github.com/SagerNet/sing-box)。保留原提交历史、许可证和源码中的版权声明。
 
-本项目不隶属于、不代表、也未获得 sing-box 项目或其作者背书。本版本问题请提交到 zayvian-lee/veyra-core。
+本项目不隶属于、不代表、也未获得 sing-box 项目或其作者背书。本版本问题请提交到 Zayvian/veyra-core。
 
 以下保留基础项目的版权及许可声明：
 
