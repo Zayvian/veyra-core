@@ -2,6 +2,14 @@
 
 本文件记录 Zayvian 维护版本相对初始代码的功能扩展；底层依赖版本以 go.mod 为准。
 
+## 基线
+
+- 上游基线：sing-box v1.14.8（原为 v1.14.0）。
+- Shadowsocks 多用户：上游已在连接上下文中携带用户名（multiUser），原先的用户名快照补丁不再需要；`UpdateUsersByOptions` 改为直接写入 multiUser。
+- 网络管理启动标志：上游已用锁和 startedCtx 修复同一竞争，改用上游实现。
+- HY2 跳端口规则改为通过 `adapter.Scope` 注册清理，配合上游的生命周期重构。
+- TUIC 认证：上游已序列化同一会话的认证，保留上游写法，只保留凭据快照和吊销通道。
+
 ## 用户与会话
 
 - HY2 / TUIC 入站提供用户更新接口，以稳定用户名归属流量，不依赖列表顺序。
@@ -18,7 +26,7 @@
 
 ## 依赖与测试
 
-- sing-quic 固定源版本 `v0.7.0-beta.4`，本地修改放在 third_party。
+- sing-quic 固定源版本 `v0.7.2-0.20261204043913-9b628e33ef1b`（与上游 v1.14.8 一致），本地修改放在 third_party。
 - 节点必须保留 core / sing-quic 两条 replace 指令。
 - 并发认证表测试、Linux nftables 生命周期测试和节点真实 QUIC 集成测试覆盖新增行为。
 
