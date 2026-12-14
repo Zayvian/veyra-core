@@ -1,6 +1,6 @@
 # Local sing-quic patches
 
-Source: https://github.com/SagerNet/sing-quic/commit/9b628e33ef1b (v0.7.2-0.20261204043913-9b628e33ef1b, the version sing-box v1.14.8 pins)
+Source: https://github.com/SagerNet/sing-quic/commit/a512d1004402 (v0.7.2-0.20261207120018-a512d1004402, the version sing-box v1.14.9 pins)
 
 The original LICENSE is retained. This small module is included here to keep the panel/node/core deployment self-contained; both core and node go.mod explicitly replace it with this directory. Dependency replace directives are not inherited by downstream Go modules.
 
